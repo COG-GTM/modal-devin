@@ -82,7 +82,7 @@ You need a deployed `modal-devin` application from
 
     ```bash
     uv init --bare --python 3.12   # only if the directory has no pyproject.toml yet
-    uv python pin 3.12
+    uv python pin 3.12             # or 3.11 / 3.13, whichever your project allows
     uv add modal-devin
     uv run modal-devin deploy outposts/my_outpost.py
     ```
