@@ -58,7 +58,7 @@ flowchart LR
 Run the interactive setup wizard from the project that will own the outpost:
 
 ```bash
-uvx modal-devin init
+uvx --python 3.12 modal-devin init
 ```
 
 The wizard configures Modal if needed, creates the outpost, stores its Devin
@@ -90,7 +90,7 @@ Outposts lifecycle.
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
-- Python 3.11 or newer.
+- Python 3.11, 3.12, or 3.13. modal-devin crashes on startup on Python 3.14 or newer with the current Modal SDK release (1.7.0).
 - A Modal account; the wizard can configure local credentials.
 - A Devin organization with Outposts enabled.
 - An admin-scoped Enterprise service user key from Devin. This broad scope is

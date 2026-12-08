@@ -73,6 +73,17 @@ You need a deployed `modal-devin` application from
 
   <Step title="Deploy the changes">
     ```bash
+    uvx --python 3.12 modal-devin deploy outposts/my_outpost.py
+    ```
+
+    This runs the same CLI the wizard used, in its own isolated environment. If your
+    outpost file imports packages from your project, that environment cannot load
+    them. Add modal-devin to your project and deploy with `uv run` instead:
+
+    ```bash
+    uv init --bare --python 3.12   # only if the directory has no pyproject.toml yet
+    uv python pin 3.12             # or 3.11 / 3.13, whichever your project allows
+    uv add modal-devin
     uv run modal-devin deploy outposts/my_outpost.py
     ```
 

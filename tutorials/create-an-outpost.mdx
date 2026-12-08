@@ -10,8 +10,9 @@ deploy it.
 
 ## Before you begin
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11
-or newer, a Modal account, and a Devin organization with Outposts enabled. Have a
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11,
+3.12, or 3.13 (modal-devin crashes on startup on 3.14 or newer with the current Modal SDK release, 1.7.0, so the commands below
+pin 3.12), a Modal account, and a Devin organization with Outposts enabled. Have a
 service user key from an **admin-scoped Enterprise service user** ready. This broad
 scope is currently required to create and serve outposts. The wizard asks for the key
 without echoing it.
@@ -19,7 +20,7 @@ without echoing it.
 <Steps>
   <Step title="Start the wizard">
     ```bash
-    uvx modal-devin init
+    uvx --python 3.12 modal-devin init
     ```
   </Step>
 
@@ -50,7 +51,7 @@ without echoing it.
 
 The wizard avoids overwriting existing files and reports any remote resource that
 may need cleanup. Follow the printed recovery step, then run
-`uvx modal-devin init` again after fixing the underlying problem.
+`uvx --python 3.12 modal-devin init` again after fixing the underlying problem.
 
 ## Next steps
 
