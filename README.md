@@ -9,8 +9,12 @@ that you configure and control.
 already have it, then run the interactive setup wizard:
 
 ```bash
-uvx modal-devin init
+uvx --python 3.12 modal-devin init
 ```
+
+`--python 3.12` matters: on a machine with no Python installed, uv picks the newest
+release, and the Modal SDK does not run on Python 3.14 or newer yet. Python 3.11 to
+3.13 work.
 
 The wizard configures Modal if needed, creates your outpost, stores its Devin
 credential as a Modal Secret, generates the Modal application, and deploys it.

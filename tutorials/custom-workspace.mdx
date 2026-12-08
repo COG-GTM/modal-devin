@@ -73,8 +73,12 @@ You need a deployed `modal-devin` application from
 
   <Step title="Deploy the changes">
     ```bash
-    uv run modal-devin deploy outposts/my_outpost.py
+    uvx --python 3.12 modal-devin deploy outposts/my_outpost.py
     ```
+
+    This runs the same CLI the wizard used. If you added `modal-devin` to your
+    project's dependencies, `uv run modal-devin deploy outposts/my_outpost.py` works
+    too, as long as the project's Python is 3.11 to 3.13.
 
     New sessions use the new image. A resumed session continues from its preserved
     filesystem instead of merging in later image changes.
