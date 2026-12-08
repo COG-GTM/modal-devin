@@ -78,9 +78,14 @@ You need a deployed `modal-devin` application from
 
     This runs the same CLI the wizard used, in its own isolated environment. If your
     outpost file imports packages from your project, that environment cannot load
-    them: run `uv add modal-devin` and deploy with
-    `uv run modal-devin deploy outposts/my_outpost.py` instead, with the project on
-    Python 3.11 to 3.13.
+    them. Add modal-devin to your project and deploy with `uv run` instead:
+
+    ```bash
+    uv init --bare --python 3.12   # only if the directory has no pyproject.toml yet
+    uv python pin 3.12
+    uv add modal-devin
+    uv run modal-devin deploy outposts/my_outpost.py
+    ```
 
     New sessions use the new image. A resumed session continues from its preserved
     filesystem instead of merging in later image changes.
